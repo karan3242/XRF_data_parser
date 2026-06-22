@@ -8,14 +8,15 @@
 #           )
 library(shiny)
 library(readr)
-library(tidyverse)
+# library(tidyverse)
+library(dplyr)
 library(readxl)
 library(writexl)
-library(CC)
+# library(CC)
 library(shinythemes)
 library(bslib)
 library(reactable)
-pkginst <- lapply(pkgs, library, character.only = TRUE)
+# pkginst <- lapply(pkgs, library, character.only = TRUE)
 # sourceCpp("norm_function.cpp")
 
 # Function to Load Files --------------------------------------------------
