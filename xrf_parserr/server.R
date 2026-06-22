@@ -16,8 +16,8 @@ function(input, output, session) {
 
   raw_data <- eventReactive(input$raw_csv, {
     req(input$raw_csv)
-    list_of_dfs <- purrr::map(input$raw_csv$datapath, read_file)
-    combined_df <- dplyr::bind_rows(list_of_dfs)
+    list_of_dfs <- map(input$raw_csv$datapath, read_file)
+    combined_df <- bind_rows(list_of_dfs)
     return(combined_df)
   })
 
@@ -58,9 +58,9 @@ function(input, output, session) {
     raw_data_filtred() %>% 
       select(Lab_Id, Description, Notes) %>% 
       group_by(Lab_Id) %>% 
-      dplyr::summarise("Description" = paste(unique(Description),collapse = "; "),
+      summarise("Description" = paste(unique(Description),collapse = "; "),
                        "Notes" = paste(unique(Notes),collapse = "; ")) %>% 
-      dplyr::mutate(Description = ifelse(Description %in% c("0", "NA"), NA_character_, Description), Notes = ifelse(Notes == "NA", NA_character_, Notes)) %>% 
+      mutate(Description = ifelse(Description %in% c("0", "NA"), NA_character_, Description), Notes = ifelse(Notes == "NA", NA_character_, Notes)) %>% 
       ungroup() %>% 
       select(where(~ !all(is.na(.))))
   })
@@ -276,9 +276,9 @@ function(input, output, session) {
     names(t) <- names(x)
     y <- !apply(t, 2, is.finite)
     t[y] <- NA_real_
-    df <- dplyr::bind_rows(selected_list_item_read(),t)
+    df <- bind_rows(selected_list_item_read(),t)
     rownames(df) <- c(seq(nrow(x)), "Median", "Mean", "StDev", "Sterr")
-    # df <- df %>% dplyr::select(Analytics, everything()) 
+    # df <- df %>% select(Analytics, everything()) 
     return(df)
   })
 
@@ -354,8 +354,8 @@ function(input, output, session) {
   # Collaps List into dataframe.
   final_sample_wise_df <- reactive({
     list <- req(final_sample_wise_list())
-    final_df <- as.data.frame(dplyr::bind_rows(list))
-    # final_df <- final_df %>% dplyr::select(-Reading)
+    final_df <- as.data.frame(bind_rows(list))
+    # final_df <- final_df %>%select(-Reading)
     return(final_df)
   })
   # From final_sample_List Create a list of analtics.
@@ -384,7 +384,7 @@ function(input, output, session) {
 
     })
 
-    test_df <- dplyr::bind_rows(test)
+    test_df <- bind_rows(test)
 
     test_df <- test_df[,c("Lab_Id", "Analytics", select_elements(test_df))]
   })

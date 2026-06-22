@@ -16,6 +16,7 @@ library(writexl)
 library(shinythemes)
 library(bslib)
 library(reactable)
+library(purrr)
 # pkginst <- lapply(pkgs, library, character.only = TRUE)
 # sourceCpp("norm_function.cpp")
 
