@@ -61,7 +61,7 @@ fluidPage(
               sidebarPanel(
                 selectInput("Analytics", "Filter Analytics",
                             choices = c("Min", "Q1", "Median",
-                                        "Mean", "Q3", "Max", "StDev"),
+                                        "Mean", "Q3", "Max", "StDev", "Sterr"),
                             selected = c("Mean"),
                             multiple = TRUE),
                 downloadButton("save_analysis", "Save Analysis"),
