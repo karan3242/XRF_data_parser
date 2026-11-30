@@ -1,26 +1,18 @@
 # Load packages -----------------------------------------------------------
 
-# pkgs <- c("shiny", "readr", "tidyverse",
-#           "writexl",
-#           "CC","shinythemes", "bslib", "readxl",
-#           "reactable"
-#           # "Rcpp"
-#           )
 library(shiny)
 library(readr)
-# library(tidyverse)
 library(dplyr)
 library(readxl)
 library(writexl)
-# library(CC)
 library(shinythemes)
 library(bslib)
 library(reactable)
 library(purrr)
-# pkginst <- lapply(pkgs, library, character.only = TRUE)
-# sourceCpp("norm_function.cpp")
+library(markdown)
 
 # Function to Load Files --------------------------------------------------
+
 #function to capitalize Names
 .simpleCap <- function(x) {
   s <- strsplit(x, "_")[[1]]
