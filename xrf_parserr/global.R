@@ -4,8 +4,10 @@ library(shiny)
 library(readr)
 library(dplyr)
 library(readxl)
+library(readr)
+library(tools)
+library(janitor)
 library(writexl)
-library(shiny)
 library(bslib)
 library(reactable)
 library(purrr)
@@ -21,17 +23,17 @@ library(markdown)
 }
 
 read_file <- \(file_path) {
-  ext <- tools::file_ext(file_path)
+  ext <- file_ext(file_path)
   
   df <- switch(
     tolower(ext),
-    "csv"  = readr::read_csv(file_path),
-    "xlsx" = readxl::read_excel(path = file_path),
-    "xls"  = readxl::read_excel(path = file_path),
+    "csv"  = read_csv(file_path),
+    "xlsx" = read_excel(path = file_path),
+    "xls"  = read_excel(path = file_path),
     stop("Unsupported file extension")
   ) %>%
     mutate(across(contains("Concentration"), ~ as.numeric(as.character(.x))), ) %>%
-    janitor::clean_names()
+    clean_names()
   names <- names(df)
   names(df) <- sapply(names, .simpleCap)
   if (!("Lab_Id" %in% names(df))) {
