@@ -28,9 +28,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /xrf_parserr
 
-# Install renv and initialize project environment
-RUN R -e "install.packages('renv', repos = 'https://cloud.r-project.org')"
 COPY . .
+RUN R -e "install.packages('renv', repos = 'https://cloud.r-project.org')"
 RUN R -e "renv::restore(prompt = FALSE)"
 
 EXPOSE 3838
