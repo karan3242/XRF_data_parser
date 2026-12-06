@@ -22,7 +22,7 @@ library(markdown)
         sep = "", collapse = "_")
 }
 
-read_file <- \(file_path) {
+read_file <- function(file_path) {
   ext <- file_ext(file_path)
   
   df <- switch(

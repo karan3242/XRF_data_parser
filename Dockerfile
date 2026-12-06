@@ -1,4 +1,4 @@
-FROM rocker/shiny:latest
+FROM r-base
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV RENV_CONFIG_PAK_ENABLED=FALSE

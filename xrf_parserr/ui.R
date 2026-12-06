@@ -1,4 +1,6 @@
-fluidPage(navset_pill(
+fluidPage(
+  titlePanel("XRF Analyser"),
+  page_navbar(
   nav_panel(
     "XRF Analysis",
     accordion(
