@@ -1,19 +1,12 @@
-##### Main Function #####
-
 function(input, output, session) {
 
 
 # Data Persistence in Analytics -------------------------------------------
 
-  # Data Persistence values
-  rv <- reactiveValues(
-    selected_rows_store = list(),
-    elements_store = list()
-  )
-
+  rv <- reactiveValues(selected_rows_store = list(),
+                       elements_store = list())
 
 # Raw data ----------------------------------------------------------------
-
 
   raw_data <- eventReactive(input$raw_csv, {
     req(input$raw_csv)
@@ -28,7 +21,7 @@ function(input, output, session) {
     # 1. Get the list of unique Lab_Ids
     Lab_Ids <- unique(raw_data$Lab_Id)
     methods <- unique(raw_data$`Method_Name`)
-
+    
     # 2. Update the selectInput widget
     updateSelectInput(
       session = session,
@@ -44,7 +37,7 @@ function(input, output, session) {
       choices = methods,
       selected = methods
     )
-
+    
   })
 
   raw_data_filtred <- reactive({

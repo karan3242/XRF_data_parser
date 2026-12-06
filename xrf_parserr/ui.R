@@ -42,12 +42,8 @@ fluidPage(navset_pill(
       accordion_panel(title = "Subset Data", page_sidebar(
         reactableOutput("subset_data"),
         sidebar = sidebar(
-          fluidRow(column(
-            4,
-            input_switch("drop_0val", "Drop Colums with Null Value", value = TRUE)
-          ), column(
-            3, input_switch("normalize", "Normalize Data", value = TRUE)
-          )),
+          input_switch("drop_0val", "Drop Colums with Null Value", value = TRUE),
+          input_switch("normalize", "Normalize Data", value = TRUE),
           selectInput(
             "elements",
             "Select elements:",
