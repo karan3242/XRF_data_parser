@@ -26,7 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     pandoc \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /xrf_parserr
+WORKDIR /app
 
 COPY . .
 RUN R -e "install.packages('renv', repos = 'https://cloud.r-project.org')"
@@ -34,4 +34,4 @@ RUN R -e "renv::restore(prompt = FALSE)"
 
 EXPOSE 3838
 
-CMD ["R", "-e", "shiny::runApp('xrf_parserr', host = '0.0.0.0', port = 3838)"]
+CMD ["R", "-e", "shiny::runApp('app', host = '0.0.0.0', port = 3838)"]

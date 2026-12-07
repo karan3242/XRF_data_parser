@@ -115,3 +115,14 @@ subset_fun <- function(df) {
   output[output == 0] <- NA_real_
   return(output)
 }
+
+# documentation -----------------------------------------------------------
+
+docs_path <- "../docs"
+docs_panel <- function(title, file){
+  nav_panel(title, includeMarkdown(file.path(docs_path, file)))
+}
+
+setup <- docs_panel("Requirements & Data Setup", "setup.md" )
+features <- docs_panel("Features & Workflow", "features.md")
+contri <- nav_panel("Contributing to the app",includeMarkdown(file.path(docs_path, "contri.md")))

@@ -136,7 +136,14 @@ page_navbar(
   
   # docs --------------------------------------------------------------------
   
-  nav_panel("Docs", includeMarkdown("../README.md")),
+  nav_panel("Docs",
+            navset_pill_list(
+              nav_panel("About the app", includeMarkdown("../README.md")),
+              setup,
+              features,
+              contri
+            )
+            ),
   nav_spacer(),
   nav_item(
     tags$a(
