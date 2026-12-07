@@ -1,8 +1,11 @@
-fluidPage(
-  titlePanel("XRF Analyser"),
-  page_navbar(
+page_navbar(
+  title = "XRF Analyser",
+  theme = bs_theme(version = 5),
+  header = tags$head(
+    tags$link(rel = "stylesheet", type = "text/css", href = "./style.css")
+  ),
   nav_panel(
-    "XRF Analysis",
+    "Analysis",
     accordion(
       # raw data ----------------------------------------------------------------
       
@@ -131,7 +134,18 @@ fluidPage(
     )
   ),
   
-# docs --------------------------------------------------------------------
+  # docs --------------------------------------------------------------------
   
-  nav_panel("Docs", includeMarkdown("../README.md"))
-))
+  nav_panel("Docs", includeMarkdown("../README.md")),
+  nav_spacer(),
+  nav_item(
+    tags$a(
+      icon("house"),
+      href = "https://metal-labs-haifa.duckdns.org",
+      title = "Lab Toolbox",
+      `aria-label` = "Lab Toolbox",
+      class = "nav-link"
+    )
+  ),
+  nav_item(input_dark_mode(id = "mode", mode = "dark"))
+)
