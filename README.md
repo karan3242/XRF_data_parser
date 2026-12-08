@@ -1,4 +1,4 @@
-# XRF Data Parsing Tool for OLYMPUS VANTA pXRF Chemistry Datasets
+# About the app
 
 This Shiny application is designed to **streamline the analysis of XRF
 datasets** exported from the **OLYMPUS VANTA pXRF** device using the Geo

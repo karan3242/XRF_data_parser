@@ -101,6 +101,65 @@ body {
   font-weight: 600;
 }
 
+[data-bs-theme="light"] .ReactTable .rt-filter,
+[data-bs-theme="light"] .ReactTable input.rt-filter,
+[data-bs-theme="light"] .ReactTable select.rt-filter {
+  background-color: #fbf1c7 !important;
+  color: #3c3836 !important;
+  border: 1px solid #bdae93 !important;
+}
+
+[data-bs-theme="light"] .ReactTable .rt-filter::placeholder {
+  color: #7c6f64 !important;
+}
+
+[data-bs-theme="light"] .ReactTable .rt-pagination {
+  background-color: #ebdbb2 !important;
+  color: #3c3836 !important;
+  border-top: 1px solid #d5c4a1 !important;
+}
+
+[data-bs-theme="light"] .ReactTable .rt-page-size,
+[data-bs-theme="light"] .ReactTable .rt-page-info {
+  color: #3c3836 !important;
+}
+
+[data-bs-theme="light"] .ReactTable .rt-page-size-select,
+[data-bs-theme="light"] .ReactTable .rt-page-jump input {
+  background-color: #fbf1c7 !important;
+  color: #3c3836 !important;
+  border: 1px solid #bdae93 !important;
+}
+
+[data-bs-theme="light"] .ReactTable .rt-page-button {
+  background-color: #f9f5d7 !important;
+  color: #3c3836 !important;
+  border-color: #bdae93 !important;
+}
+
+[data-bs-theme="light"] .ReactTable .rt-page-button:hover:not(:disabled),
+[data-bs-theme="light"] .ReactTable .rt-page-button-active {
+  background-color: #458588 !important;
+  color: #fbf1c7 !important;
+}
+
+[data-bs-theme="light"] .nav-pills .nav-link {
+  color: #3c3836 !important;
+  background-color: transparent !important;
+}
+
+[data-bs-theme="light"] .nav-pills .nav-link:hover {
+  color: #076678 !important;
+  background-color: #ebdbb2 !important;
+}
+
+[data-bs-theme="light"] .nav-pills .nav-link.active,
+[data-bs-theme="light"] .nav-pills .show > .nav-link {
+  color: #fbf1c7 !important;
+  background-color: #458588 !important;
+  font-weight: 600;
+}
+
 /* ==================== DARK MODE (Gruvbox Dark) ==================== */
 [data-bs-theme="dark"] body,
 [data-bs-theme="dark"] .bslib-page-sidebar,
@@ -191,5 +250,64 @@ body {
 [data-bs-theme="dark"] .ReactTable .rt-thead {
   background-color: #3c3836 !important;
   color: #fbf1c7 !important;
+  font-weight: 600;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-filter,
+[data-bs-theme="dark"] .ReactTable input.rt-filter,
+[data-bs-theme="dark"] .ReactTable select.rt-filter {
+  background-color: #1d2021 !important;
+  color: #ebdbb2 !important;
+  border: 1px solid #504945 !important;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-filter::placeholder {
+  color: #a89984 !important;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-pagination {
+  background-color: #3c3836 !important;
+  color: #ebdbb2 !important;
+  border-top: 1px solid #504945 !important;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-page-size,
+[data-bs-theme="dark"] .ReactTable .rt-page-info {
+  color: #ebdbb2 !important;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-page-size-select,
+[data-bs-theme="dark"] .ReactTable .rt-page-jump input {
+  background-color: #1d2021 !important;
+  color: #ebdbb2 !important;
+  border: 1px solid #504945 !important;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-page-button {
+  background-color: #282828 !important;
+  color: #ebdbb2 !important;
+  border-color: #504945 !important;
+}
+
+[data-bs-theme="dark"] .ReactTable .rt-page-button:hover:not(:disabled),
+[data-bs-theme="dark"] .ReactTable .rt-page-button-active {
+  background-color: #458588 !important;
+  color: #fbf1c7 !important;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link {
+  color: #d5c4a1 !important;
+  background-color: transparent !important;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link:hover {
+  color: #fbf1c7 !important;
+  background-color: #3c3836 !important;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link.active,
+[data-bs-theme="dark"] .nav-pills .show > .nav-link {
+  color: #fbf1c7 !important;
+  background-color: #458588 !important;
   font-weight: 600;
 }
